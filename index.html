@@ -1,0 +1,699 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LA REAL · Portafolio de servicios</title>
+  <meta name="description" content="Growth Partners para e-commerce. Contenido, sitios Shopify, lealtad y estrategia — un solo equipo senior." />
+  <meta property="og:title" content="LA REAL · Portafolio de servicios" />
+  <meta property="og:description" content="Tu marca ya vende. Nosotros la hacemos crecer." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+
+    :root {
+      /* Brand tokens — LA REAL Brand Book (landing.larealmarketing.com) */
+      --navy:   #0A192B;
+      --green:  #44BF47;
+      --paper:  #ECE5D6;
+      --salvia: #7FB9BC;
+      --ochre:  #C8881F;
+      --purple: #7B5BC9;
+      --blue:   #2563CA;
+
+      --display: "Inter Tight", "Helvetica Neue", Helvetica, Arial, sans-serif;
+      --mono:    "Space Mono", ui-monospace, monospace;
+      --display-weight: 700;
+      --display-tracking: -0.035em;
+    }
+
+    body {
+      background: var(--navy);
+      font-family: var(--display);
+      -webkit-font-smoothing: antialiased;
+      overflow: hidden;
+    }
+
+    /* Paper grain overlay (signature LA REAL) */
+    body::before {
+      content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 90;
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' seed='2'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .18 0'/></filter><rect width='200' height='200' filter='url(%23n)'/></svg>");
+      mix-blend-mode: multiply; opacity: .3;
+    }
+
+    ::selection { background: var(--green); color: var(--navy); }
+    a { color: inherit; text-decoration: none; }
+
+    .presentation { width: 100vw; height: 100dvh; position: relative; }
+
+    .slide {
+      position: absolute; inset: 0;
+      display: flex; flex-direction: column;
+      justify-content: flex-start; align-items: flex-start;
+      padding: 88px clamp(32px, 6vw, 110px) 96px;
+      opacity: 0; visibility: hidden;
+      transition: opacity .5s ease, visibility .5s ease;
+      overflow: hidden; overflow-y: auto;
+    }
+    .slide.active { opacity: 1; visibility: visible; }
+    .slide > * { position: relative; z-index: 2; width: 100%; max-width: 1320px; margin-inline: auto; flex-shrink: 0; }
+
+    .slide.light { background: var(--paper); color: var(--navy); }
+    .slide.dark  { background: var(--navy);  color: var(--paper); }
+    .slide.dark::after {
+      content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+      background: radial-gradient(ellipse at 25% 40%, rgba(68,191,71,.09) 0%, transparent 55%),
+                  radial-gradient(ellipse at 80% 85%, rgba(127,185,188,.07) 0%, transparent 50%);
+    }
+    .slide.center { justify-content: center; align-items: center; text-align: center; }
+
+    .light { --hairline: rgba(10,25,43,.14); --soft: rgba(10,25,43,.045); --muted: rgba(10,25,43,.66); --faint: rgba(10,25,43,.45); }
+    .dark  { --hairline: rgba(236,229,214,.16); --soft: rgba(236,229,214,.06); --muted: rgba(236,229,214,.72); --faint: rgba(236,229,214,.5); }
+
+    .mono {
+      font-family: var(--mono); font-size: 11px; letter-spacing: .18em;
+      text-transform: uppercase; color: var(--muted);
+    }
+    .mono.accent { color: var(--green); }
+    .kicker { display: flex; align-items: center; gap: 14px; margin-bottom: 22px; }
+
+    .pulse-dot {
+      width: 8px; height: 8px; border-radius: 50%; background: var(--green);
+      box-shadow: 0 0 0 5px rgba(68,191,71,.22); animation: pulse 2s ease-in-out infinite; flex-shrink: 0;
+    }
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 0 5px rgba(68,191,71,.22); }
+      50%      { box-shadow: 0 0 0 11px rgba(68,191,71,.08); }
+    }
+    .dot-g { width: 7px; height: 7px; border-radius: 50%; background: var(--green); animation: pulse 2s ease-in-out infinite; flex-shrink: 0; }
+
+    h1, h2 {
+      font-weight: var(--display-weight); letter-spacing: var(--display-tracking);
+      line-height: .95; margin: 0;
+    }
+    h1 { font-size: clamp(44px, 6.4vw, 96px); }
+    h2 { font-size: clamp(34px, 4.4vw, 64px); margin-bottom: 14px; }
+    h1 em, h2 em { font-style: normal; color: var(--green); position: relative; display: inline-block; }
+    h1 em::after, h2 em::after {
+      content: ''; position: absolute; left: 0; bottom: .015em; width: 100%; height: .055em;
+      background: var(--green); opacity: .45; transform: scaleX(0); transform-origin: left;
+    }
+    .slide.active h1 em::after, .slide.active h2 em::after { animation: sweep .8s .55s cubic-bezier(.2,.7,.25,1) both; }
+    @keyframes sweep { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+    .lead {
+      font-size: clamp(16px, 1.35vw, 19px); line-height: 1.55; font-weight: 400;
+      color: var(--muted); max-width: 56ch; letter-spacing: -.005em; margin: 18px auto 0;
+    }
+
+    /* Head: título izquierda, anotación mono derecha */
+    .head { display: grid; grid-template-columns: 1.5fr 1fr; gap: 48px; align-items: end; }
+    .note {
+      font-family: var(--mono); font-size: 12.5px; line-height: 1.8; letter-spacing: .02em;
+      color: var(--muted); justify-self: end; align-self: end; max-width: 38ch;
+      border-left: 2px solid var(--green); padding-left: 18px; margin: 0 0 8px;
+    }
+    .note .ast { color: var(--green); }
+
+    /* Entradas escalonadas */
+    @keyframes rise { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
+    .slide.active > * { animation: rise .6s cubic-bezier(.2,.7,.25,1) both; }
+    .slide.active > :nth-child(2) { animation-delay: .07s; }
+    .slide.active > :nth-child(3) { animation-delay: .14s; }
+    .slide.active > :nth-child(4) { animation-delay: .21s; }
+    .slide.active > :nth-child(5) { animation-delay: .28s; }
+    .slide.active > :nth-child(6) { animation-delay: .35s; }
+    .slide.active :is(.rows, .grid-2, .grid-3, .grid-4, .ia-grid, .ba-grid) > * {
+      animation: rise .55s cubic-bezier(.2,.7,.25,1) both;
+    }
+    .slide.active :is(.rows, .grid-2, .grid-3, .grid-4, .ia-grid, .ba-grid) > :nth-child(1) { animation-delay: .18s; }
+    .slide.active :is(.rows, .grid-2, .grid-3, .grid-4, .ia-grid, .ba-grid) > :nth-child(2) { animation-delay: .26s; }
+    .slide.active :is(.rows, .grid-2, .grid-3, .grid-4, .ia-grid, .ba-grid) > :nth-child(3) { animation-delay: .34s; }
+    .slide.active :is(.rows, .grid-2, .grid-3, .grid-4, .ia-grid, .ba-grid) > :nth-child(4) { animation-delay: .42s; }
+    .slide.active :is(.rows, .grid-2, .grid-3, .grid-4, .ia-grid, .ba-grid) > :nth-child(5) { animation-delay: .50s; }
+    .slide.active :is(.rows, .grid-2, .grid-3, .grid-4, .ia-grid, .ba-grid) > :nth-child(6) { animation-delay: .58s; }
+    @media (prefers-reduced-motion: reduce) {
+      .slide.active > *, .slide.active *, .mq-track { animation: none !important; }
+    }
+
+    /* Logo */
+    .logo {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-weight: 700; letter-spacing: -.02em; font-size: 30px; line-height: 1; white-space: nowrap;
+    }
+    .iso {
+      display: inline-block; width: .72em; height: .72em; background-color: currentColor;
+      -webkit-mask: url(assets/iso.png) center/contain no-repeat;
+      mask: url(assets/iso.png) center/contain no-repeat;
+    }
+    .logo .dot { color: var(--green); }
+
+    /* Card rows */
+    .rows { display: flex; flex-direction: column; gap: 9px; margin-top: 28px; }
+    .row-card {
+      --svc: var(--green);
+      display: grid; grid-template-columns: 92px 1fr auto; gap: 26px; align-items: center;
+      padding: 17px 26px; border: 1px solid var(--hairline); border-radius: 6px;
+      background: transparent; transition: transform .25s, border-color .25s, background .25s;
+      color: inherit;
+    }
+    .row-card:hover { transform: translateY(-2px); border-color: color-mix(in srgb, var(--svc) 50%, var(--hairline)); background: color-mix(in srgb, var(--svc) 5%, transparent); }
+    .row-num { font-family: var(--mono); font-size: 11px; letter-spacing: .18em; color: var(--svc); align-self: start; padding-top: 4px; }
+    .row-body { display: flex; flex-direction: column; gap: 5px; }
+    .row-body h3 { font-weight: 700; letter-spacing: -.015em; font-size: clamp(16px, 1.55vw, 21px); line-height: 1.15; margin: 0; }
+    .row-body p { font-size: clamp(13px, 1.05vw, 14.5px); line-height: 1.5; color: var(--muted); margin: 0; max-width: 70ch; }
+    .row-tag {
+      font-family: var(--mono); font-size: 10px; letter-spacing: .14em; text-transform: uppercase;
+      color: var(--svc); padding: 5px 11px; border-radius: 3px; white-space: nowrap;
+      background: color-mix(in srgb, var(--svc) 12%, transparent); align-self: center;
+    }
+    .row-arrow {
+      width: 46px; height: 46px; border-radius: 50%; flex-shrink: 0;
+      background: color-mix(in srgb, var(--svc) 12%, transparent); color: var(--svc);
+      display: inline-flex; align-items: center; justify-content: center; font-size: 19px;
+      transition: transform .2s, background .2s;
+    }
+    .row-card:hover .row-arrow { transform: translateX(4px); background: color-mix(in srgb, var(--svc) 22%, transparent); }
+
+    /* Grids */
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 34px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 34px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 34px; }
+    .cell {
+      --svc: var(--green);
+      border: 1px solid var(--hairline); border-radius: 6px; padding: 26px 26px 24px;
+      display: flex; flex-direction: column; gap: 10px;
+      transition: transform .25s, border-color .25s;
+    }
+    .cell:hover { transform: translateY(-2px); border-color: color-mix(in srgb, var(--svc) 50%, var(--hairline)); }
+    .cell .mono-tag { font-family: var(--mono); font-size: 10px; letter-spacing: .16em; text-transform: uppercase; color: var(--svc); }
+    .cell h3 { font-weight: 700; letter-spacing: -.015em; font-size: clamp(16px, 1.5vw, 20px); line-height: 1.18; margin: 0; }
+    .cell p { font-size: clamp(13px, 1.05vw, 14.5px); line-height: 1.52; color: var(--muted); margin: 0; }
+    .cell .big { font-size: clamp(34px, 3.4vw, 52px); font-weight: 700; letter-spacing: -.03em; line-height: 1; }
+
+    /* Marquee */
+    .mq { width: 100vw; max-width: none !important; margin-left: calc(50% - 50vw); margin-right: calc(50% - 50vw); overflow: hidden; padding-block: 10px; }
+    @keyframes mq-roll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+    .mq-track {
+      display: flex; width: max-content; font-weight: 600;
+      font-size: clamp(30px, 3.6vw, 52px); letter-spacing: -.02em;
+      animation: mq-roll 48s linear infinite; opacity: .85;
+    }
+    .mq-item { display: inline-flex; align-items: center; white-space: nowrap; }
+    .mq-item .ast { color: var(--green); margin: 0 28px; opacity: .7; font-weight: 400; display: inline-block; animation: spin 9s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Antes / Después */
+    .ba-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 30px; }
+    .ba-item { position: relative; border: 1px solid var(--hairline); border-radius: 6px; overflow: hidden; }
+    .ba-item img { display: block; width: 100%; height: clamp(180px, 32vh, 390px); object-fit: cover; object-position: top; }
+    .ba-badge {
+      position: absolute; top: 14px; left: 14px; z-index: 2;
+      font-family: var(--mono); font-size: 10px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase;
+      padding: 6px 14px; border-radius: 3px;
+    }
+    .ba-badge.antes { background: var(--navy); color: var(--paper); opacity: .85; }
+    .ba-badge.despues { background: var(--green); color: var(--navy); }
+    .ba-cap { font-family: var(--mono); font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--faint); padding: 12px 4px 0; }
+
+    /* Galería contenido */
+    .ia-grid { display: flex; gap: 10px; margin-top: 22px; }
+    .ia-grid img {
+      width: calc(16.666% - 9px); height: clamp(170px, 30vh, 330px); object-fit: cover; object-position: top;
+      border-radius: 6px; border: 1px solid var(--hairline);
+    }
+    .chip {
+      display: inline-flex; align-items: center; gap: 8px; margin-top: 24px;
+      font-family: var(--mono); font-size: 10.5px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase;
+      background: var(--navy); color: var(--paper); padding: 7px 16px; border-radius: 3px; width: auto;
+    }
+
+    /* Banda "y también" (casos) */
+    .also {
+      margin-top: 18px; border: 1px solid var(--hairline); border-radius: 6px;
+      padding: 24px 30px; display: flex; align-items: center; gap: 32px; flex-wrap: wrap;
+    }
+    .also .mono { flex-shrink: 0; }
+    .also-names { font-weight: 600; letter-spacing: -.02em; font-size: clamp(22px, 2.3vw, 33px); line-height: 1.3; }
+    .also-names .ast { color: var(--green); margin: 0 20px; font-weight: 400; display: inline-block; animation: spin 9s linear infinite; }
+
+    /* Badge "proyecto independiente" */
+    .sep-tag {
+      font-family: var(--mono); font-size: 9.5px; letter-spacing: .14em; text-transform: uppercase;
+      color: var(--muted); border: 1px solid var(--hairline); padding: 5px 12px; border-radius: 3px; white-space: nowrap;
+    }
+
+    /* Banda Growth Partner (modo integral) */
+    .gp-band {
+      display: grid; grid-template-columns: auto 1fr auto; gap: 26px; align-items: center;
+      margin-top: 12px; padding: 14px 26px; border-radius: 6px;
+      background: var(--navy); color: var(--paper);
+      border: 1px solid color-mix(in srgb, var(--green) 45%, transparent);
+    }
+    .gp-band .gp-plus {
+      font-weight: 800; letter-spacing: -.03em; line-height: 1;
+      font-size: clamp(34px, 3vw, 46px); color: var(--green); white-space: nowrap;
+    }
+    .gp-band h3 { margin: 0 0 4px; font-size: clamp(15px, 1.3vw, 18px); font-weight: 700; letter-spacing: -.01em; }
+    .gp-band p { margin: 0; font-size: clamp(12.5px, 1.05vw, 14.5px); line-height: 1.5; color: rgba(236,229,214,.78); max-width: 76ch; }
+    .gp-band strong { color: var(--green); font-weight: 700; }
+    .gp-tag {
+      font-family: var(--mono); font-size: 10px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase;
+      background: var(--green); color: var(--navy); padding: 7px 14px; border-radius: 3px; white-space: nowrap;
+    }
+
+    /* CTA pill */
+    .cta {
+      display: inline-flex; align-items: center; gap: 9px;
+      padding: 14px 28px; border-radius: 999px; border: 0; cursor: pointer;
+      font-family: var(--display); font-weight: 600; font-size: 15px;
+      background: var(--green); color: var(--navy);
+      transition: transform .15s, box-shadow .2s; width: auto;
+    }
+    .cta:hover { transform: translateY(-1px); box-shadow: 0 8px 24px rgba(68,191,71,.45); }
+
+    .foot-note { font-family: var(--mono); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--faint); display: flex; gap: 22px; flex-wrap: wrap; justify-content: center; margin-top: 56px; width: auto; }
+
+    /* Navegación */
+    .nav-ui {
+      position: fixed; bottom: 26px; right: clamp(24px, 5vw, 80px); z-index: 100;
+      display: flex; align-items: center; gap: 14px;
+    }
+    .nav-btn {
+      width: 46px; height: 46px; border-radius: 50%; border: 1px solid; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; font-size: 18px;
+      background: transparent; transition: background .2s, transform .15s;
+      font-family: var(--display);
+    }
+    .nav-btn:hover { transform: translateY(-1px); }
+    .counter { font-family: var(--mono); font-size: 11px; letter-spacing: .18em; }
+    .ui-light .nav-btn { color: var(--navy); border-color: rgba(10,25,43,.25); }
+    .ui-light .nav-btn:hover { background: rgba(10,25,43,.06); }
+    .ui-light .counter { color: rgba(10,25,43,.6); }
+    .ui-dark .nav-btn { color: var(--paper); border-color: rgba(236,229,214,.3); }
+    .ui-dark .nav-btn:hover { background: rgba(236,229,214,.08); }
+    .ui-dark .counter { color: rgba(236,229,214,.6); }
+
+    .hint {
+      position: fixed; bottom: 32px; left: clamp(24px, 5vw, 80px); z-index: 100;
+      font-family: var(--mono); font-size: 10px; letter-spacing: .16em; text-transform: uppercase; opacity: .5;
+    }
+    .ui-light .hint { color: var(--navy); }
+    .ui-dark .hint { color: var(--paper); }
+
+    /* ============ Mobile ============ */
+    @media (max-width: 768px) {
+      body { overflow: auto; }
+      .slide { padding: 72px 22px 110px; overflow-y: auto; justify-content: flex-start; }
+      .slide.center { justify-content: flex-start; padding-top: 110px; }
+      .slide.center.cover { justify-content: center; padding-top: 72px; }
+      h1 { font-size: 36px; }
+      h2 { font-size: 30px; }
+      h1, h2, .lead, .note { max-width: 100% !important; }
+      .grid-2, .grid-3, .grid-4, .ba-grid { grid-template-columns: 1fr; }
+      .head { grid-template-columns: 1fr; gap: 16px; }
+      .note { justify-self: start; margin-bottom: 0; }
+      .row-card { grid-template-columns: 1fr; gap: 10px; padding: 20px 18px; }
+      .row-num { padding-top: 0; }
+      .row-tag { align-self: flex-start; }
+      .row-arrow { display: none; }
+      .gp-band { grid-template-columns: 1fr; gap: 12px; padding: 20px; }
+      .gp-band .gp-plus { display: none; }
+      .gp-tag { justify-self: start; }
+      .kicker { flex-wrap: wrap; gap: 10px; }
+      .ia-grid { flex-wrap: wrap; }
+      .ia-grid img { width: calc(50% - 5px); height: 220px; }
+      .hint { display: none; }
+      .nav-btn { width: 42px; height: 42px; }
+      .foot-note { justify-content: flex-start; gap: 12px; margin-top: 40px; }
+      .mq-track { font-size: 26px; }
+      .mq-item .ast { margin: 0 16px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="presentation">
+
+  <!-- 01 · PORTADA -->
+  <section class="slide dark center cover active">
+    <div style="margin-bottom: 44px;">
+      <span class="logo"><span class="iso"></span>LA REAL<span class="dot">.</span></span>
+    </div>
+    <div class="kicker" style="justify-content:center; width:auto;">
+      <span class="pulse-dot"></span>
+      <span class="mono">Portafolio de servicios · 2026 · Growth Partners para e-commerce</span>
+    </div>
+    <h1 style="max-width: 15ch; margin-inline:auto;">Tu marca ya vende. Nosotros la hacemos <em>crecer.</em></h1>
+    <p class="lead" style="margin-inline:auto; text-align:center;">Crecimiento integral, rentable y sostenible para marcas de e-commerce — con un equipo 100% senior. Nuestro verdadero negocio es que tú vendas más.</p>
+  </section>
+
+  <!-- 02 · QUIÉNES SOMOS -->
+  <section class="slide light">
+    <div class="head">
+      <div>
+        <div class="kicker"><span class="mono accent">· 01 / LA REAL</span></div>
+        <h2>Growth partners, no <em>proveedores.</em></h2>
+      </div>
+      <p class="note"><span class="ast">✱</span> Operamos el crecimiento end-to-end con la disciplina de un CFO y la sensibilidad de un estudio editorial.</p>
+    </div>
+    <div class="grid-4">
+      <div class="cell"><span class="big">+200</span><p>Marcas con las que hemos trabajado desde 2018.</p></div>
+      <div class="cell"><span class="big">+5</span><p>Países donde nuestras marcas venden hoy.</p></div>
+      <div class="cell"><span class="big">100%</span><p>Equipo senior. Nadie aprende e-commerce con tu marca.</p></div>
+      <div class="cell"><span class="big">1</span><p>Solo interlocutor. No tienes que entenderte con cinco agencias.</p></div>
+    </div>
+    <div class="grid-3" style="margin-top:14px;">
+      <div class="cell" style="gap:8px;">
+        <span class="mono-tag">A tu medida</span>
+        <p>Cada servicio funciona como proyecto independiente: entras, lo resolvemos, sales. Y cuando quieres todo el embudo — incluida la pauta — entras al modo Growth Partner.</p>
+      </div>
+      <div class="cell" style="gap:8px;">
+        <span class="mono-tag">Rentable</span>
+        <p>No perseguimos ventas a cualquier costo: trabajamos con marcas que ya venden y las hacemos crecer cuidando el margen.</p>
+      </div>
+      <div class="cell" style="gap:8px;">
+        <span class="mono-tag">Al número</span>
+        <p>La estética nos importa — y se nota — pero el resultado se mide en plata: ventas, recompra y rentabilidad.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 · LAS 4 LÍNEAS -->
+  <section class="slide light" style="padding-top: 64px; padding-bottom: 72px;">
+    <div class="head">
+      <div>
+        <div class="kicker"><span class="mono accent">· 02 / Servicios</span></div>
+        <h2>Cuatro líneas, un solo <em>objetivo.</em></h2>
+      </div>
+      <p class="note"><span class="ast">✱</span> Cada línea se ejecuta como proyecto independiente: entras, lo resolvemos, sales. Lo único que no vendemos por separado es la pauta.</p>
+    </div>
+    <div class="rows" style="margin-top:20px;">
+      <a class="row-card" href="#4" style="--svc: var(--green);">
+        <span class="row-num">Línea 01</span>
+        <span class="row-body">
+          <h3>Diseño & contenido</h3>
+          <p>Contenido con inteligencia artificial para tu página web y tus anuncios + creación de contenido con creadores UGC.</p>
+        </span>
+        <span class="row-arrow">→</span>
+      </a>
+      <a class="row-card" href="#5" style="--svc: var(--ochre);">
+        <span class="row-num">Línea 02</span>
+        <span class="row-body">
+          <h3>Sitios web en Shopify</h3>
+          <p>Creación desde cero, migraciones a Shopify y optimización de tiendas que ya venden — diseño que convierte.</p>
+        </span>
+        <span class="row-arrow">→</span>
+      </a>
+      <a class="row-card" href="#6" style="--svc: var(--purple);">
+        <span class="row-num">Línea 03</span>
+        <span class="row-body">
+          <h3>Lealtad & email marketing</h3>
+          <p>Estrategia e implementación completa de retención: flujos, campañas y segmentación para que tu cliente vuelva.</p>
+        </span>
+        <span class="row-arrow">→</span>
+      </a>
+      <a class="row-card" href="#7" style="--svc: var(--blue);">
+        <span class="row-num">Línea 04</span>
+        <span class="row-body">
+          <h3>Consultoría de crecimiento</h3>
+          <p>Estrategia de crecimiento integral para marcas de e-commerce: claridad sobre dónde está la plata y qué hacer primero.</p>
+        </span>
+        <span class="row-arrow">→</span>
+      </a>
+    </div>
+    <div class="gp-band">
+      <span class="gp-plus">∞</span>
+      <div>
+        <h3>Ecommerce Growth Partner — el modo integral</h3>
+        <p>Cuando quieres que operemos todo el embudo como tu socio de crecimiento: las cuatro líneas trabajando juntas <strong>+ la gestión de pauta publicitaria</strong>. La pauta solo existe aquí — nunca la vendemos como servicio suelto, porque sin el resto del embudo no es rentable.</p>
+      </div>
+      <span class="gp-tag">Incluye pauta</span>
+    </div>
+  </section>
+
+  <!-- 04 · LÍNEA 01 — CONTENIDO -->
+  <section class="slide light" style="padding-top: 64px;">
+    <div class="head">
+      <div>
+        <div class="kicker"><span class="mono accent" style="color:#2e8a31;">· Línea 01 / Diseño & contenido</span><span class="sep-tag">Proyecto independiente</span></div>
+        <h2>Contenido que <em>vende.</em></h2>
+      </div>
+      <p class="note"><span class="ast">✱</span> Estas fotos están hechas con IA a partir de la prenda real. Sin sesión de fotos, sin logística.</p>
+    </div>
+    <div><span class="chip"><span class="dot-g"></span>Caso real — Lo hicimos para Color Blue</span></div>
+    <div class="ia-grid">
+      <img src="assets/cb-1.jpg" alt="Color Blue — contenido IA" />
+      <img src="assets/cb-2.jpg" alt="Color Blue — contenido IA" />
+      <img src="assets/cb-3.jpg" alt="Color Blue — contenido IA" />
+      <img src="assets/cb-4.jpg" alt="Color Blue — contenido IA" />
+      <img src="assets/cb-5.jpg" alt="Color Blue — contenido IA" />
+      <img src="assets/cb-6.jpg" alt="Color Blue — contenido IA" />
+    </div>
+    <div class="grid-2" style="margin-top:14px;">
+      <div class="cell" style="gap:8px;">
+        <span class="mono-tag">Contenido con IA</span>
+        <p>Fotos y piezas gráficas para tu web y tu pauta: detalle de producto, modelos, escenarios y variaciones infinitas — contenido nuevo en días, no en semanas.</p>
+      </div>
+      <div class="cell" style="gap:8px;">
+        <span class="mono-tag">Creadores UGC</span>
+        <p>Scouting y dirección de creadores en toda Colombia: contenido orgánico real que alimenta tu feed, tus anuncios y la confianza en tu marca.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 · LÍNEA 02 — SHOPIFY -->
+  <section class="slide light" style="padding-top: 64px;">
+    <div class="head">
+      <div>
+        <div class="kicker"><span class="mono accent" style="color: var(--ochre);">· Línea 02 / Sitios web</span><span class="sep-tag">Proyecto independiente</span></div>
+        <h2>Tiendas Shopify que <em>convierten.</em></h2>
+      </div>
+      <p class="note"><span class="ast">✱</span> Desde cero, migración desde otra plataforma u optimización de la tienda que ya tienes.</p>
+    </div>
+    <div class="ba-grid">
+      <div>
+        <div class="ba-item">
+          <span class="ba-badge antes">Antes</span>
+          <img src="assets/atratus-antes.jpg" alt="Atratus antes del rediseño" />
+        </div>
+        <div class="ba-cap">Atratus · Wix · plantilla genérica</div>
+      </div>
+      <div>
+        <div class="ba-item">
+          <span class="ba-badge despues">Después</span>
+          <img src="assets/atratus-despues.jpg" alt="Atratus después del rediseño" />
+        </div>
+        <div class="ba-cap">Atratus · Shopify · diseño propio · atratuscolombia.com</div>
+      </div>
+    </div>
+    <div class="grid-3" style="margin-top:16px;">
+      <div class="cell" style="padding:20px 22px; gap:7px;">
+        <span class="mono-tag" style="color: var(--ochre);">Conversión</span>
+        <p>Vender más con el tráfico que ya tienes: cada fuga corregida es venta directa.</p>
+      </div>
+      <div class="cell" style="padding:20px 22px; gap:7px;">
+        <span class="mono-tag" style="color: var(--ochre);">Percepción de valor</span>
+        <p>Un sitio a la altura sostiene tus precios: menos descuento, más pago a precio completo.</p>
+      </div>
+      <div class="cell" style="padding:20px 22px; gap:7px;">
+        <span class="mono-tag" style="color: var(--ochre);">Internacional</span>
+        <p>Tiendas multi-moneda y multi-idioma: tu marca vendiéndole al mundo, sin WhatsApp de por medio.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 · LÍNEA 03 — LEALTAD & EMAIL -->
+  <section class="slide light">
+    <div class="head">
+      <div>
+        <div class="kicker"><span class="mono accent" style="color: var(--purple);">· Línea 03 / Lealtad & email</span><span class="sep-tag">Proyecto independiente</span></div>
+        <h2>El cliente que vuelve es el más <em>rentable.</em></h2>
+      </div>
+      <p class="note"><span class="ast">✱</span> Estrategia + implementación completa. No te entregamos un plan: lo ejecutamos contigo.</p>
+    </div>
+    <div class="grid-3">
+      <div class="cell" style="--svc: var(--purple); gap:8px;">
+        <span class="mono-tag" style="color: var(--purple);">Flujos automáticos</span>
+        <p>Bienvenida, carrito abandonado, post-compra y recompra: emails que venden solos, las 24 horas, sin que nadie los dispare.</p>
+      </div>
+      <div class="cell" style="--svc: var(--purple); gap:8px;">
+        <span class="mono-tag" style="color: var(--purple);">Campañas & calendario</span>
+        <p>Lanzamientos, colecciones y temporadas con un calendario de campañas que respeta tu marca y empuja la venta.</p>
+      </div>
+      <div class="cell" style="--svc: var(--purple); gap:8px;">
+        <span class="mono-tag" style="color: var(--purple);">Segmentación & data</span>
+        <p>Tu base de datos es un activo: la segmentamos por comportamiento y valor para hablarle distinto a cada cliente.</p>
+      </div>
+    </div>
+    <div class="grid-3" style="margin-top:14px;">
+      <div class="cell" style="--svc: var(--purple);"><span class="big">25–30%</span><p>De la venta de un e-commerce maduro puede venir del email. Si hoy no lo trabajas, esa plata se está quedando en la mesa.</p></div>
+      <div class="cell" style="--svc: var(--purple);"><span class="big">∞</span><p>El tráfico que ya pagaste vuelve gratis: el email es el canal con mejor retorno de todo el embudo.</p></div>
+      <div class="cell" style="--svc: var(--purple);"><span class="big">LTV</span><p>Más recompra = clientes que valen más = puedes pagar más por adquirir = creces más rápido que tu competencia.</p></div>
+    </div>
+  </section>
+
+  <!-- 07 · LÍNEA 04 — CONSULTORÍA -->
+  <section class="slide light">
+    <div class="head">
+      <div>
+        <div class="kicker"><span class="mono accent" style="color: var(--blue);">· Línea 04 / Consultoría de crecimiento</span><span class="sep-tag">Servicio independiente</span></div>
+        <h2>Un cerebro senior al lado del <em>tuyo.</em></h2>
+      </div>
+      <p class="note"><span class="ast">✱</span> Para founders y equipos que quieren claridad: dónde está la plata y qué hacer primero.</p>
+    </div>
+    <div class="rows">
+      <div class="row-card" style="--svc: var(--blue);">
+        <span class="row-num">C·01</span>
+        <span class="row-body">
+          <h3>Diagnóstico & unit economics</h3>
+          <p>Desarmamos tu negocio número por número: márgenes, costos ocultos, a dónde va cada peso de cada venta. La mayoría de marcas descubre aquí por qué vender más no se sentía como ganar más.</p>
+        </span>
+        <span class="row-tag">Claridad</span>
+      </div>
+      <div class="row-card" style="--svc: var(--blue);">
+        <span class="row-num">C·02</span>
+        <span class="row-body">
+          <h3>Estrategia de crecimiento integral</h3>
+          <p>Plan priorizado por impacto: qué mover primero en producto, precio, canales, contenido y retención — y qué no tocar todavía.</p>
+        </span>
+        <span class="row-tag">Plan</span>
+      </div>
+      <div class="row-card" style="--svc: var(--blue);">
+        <span class="row-num">C·03</span>
+        <span class="row-body">
+          <h3>Acompañamiento mes a mes</h3>
+          <p>Sesiones con tu equipo, decisiones con data y un socio estratégico al teléfono. Tú y tu equipo ejecutan — nosotros guiamos.</p>
+        </span>
+        <span class="row-tag">Partner</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 08 · SEPARADOR CASOS -->
+  <section class="slide dark center">
+    <div class="kicker" style="justify-content:center; width:auto;"><span class="mono accent">· 03 / Casos</span></div>
+    <h1 style="max-width:14ch; margin-inline:auto;">Lo hemos hecho <em>antes.</em></h1>
+    <p class="lead" style="margin-inline:auto; text-align:center;">Hemos trabajado con +200 empresas en +5 países.</p>
+    <div class="mq" style="margin-top:54px;">
+      <div class="mq-track" id="mq-track"></div>
+    </div>
+  </section>
+
+  <!-- 09 · CASOS -->
+  <section class="slide light">
+    <div class="head">
+      <div>
+        <div class="kicker"><span class="mono accent">· 03 / Casos</span></div>
+        <h2>Marcas que ya están <em>creciendo.</em></h2>
+      </div>
+      <p class="note"><span class="ast">✱</span> De marcas locales a líderes de categoría — y de Colombia al mundo.</p>
+    </div>
+    <div class="grid-3" style="margin-top:30px;">
+      <div class="cell" style="gap:12px; padding:30px 28px;">
+        <span class="mono-tag">Parchita · Moda</span>
+        <span class="big">4 años</span>
+        <h3>De su primera venta online a vender en dos continentes.</h3>
+        <p>Los acompañamos desde antes de que existiera su Shopify. Hoy les operamos el canal Colombia y el canal internacional completo: Estados Unidos, Europa y todo el que pida por fuera.</p>
+      </div>
+      <div class="cell" style="gap:12px; padding:30px 28px;">
+        <span class="mono-tag">Cacao Hunters · Premium</span>
+        <span class="big">Global</span>
+        <h3>Ventas internacionales desde el primer mes, sin pauta.</h3>
+        <p>Lanzamos la tienda internacional del chocolate colombiano más premiado del mundo. Hoy vende a Japón, Estados Unidos y Europa — y las primeras ventas llegaron orgánicas, sin un peso de pauta.</p>
+      </div>
+      <div class="cell" style="gap:12px; padding:30px 28px;">
+        <span class="mono-tag">Leonisa · Moda</span>
+        <span class="big">Colombia</span>
+        <h3>Su agencia de tráfico pago en el país.</h3>
+        <p>Leonisa trabaja con varias agencias en el mundo, una por país. Nosotros somos los encargados de su pauta digital para todo Colombia.</p>
+      </div>
+    </div>
+    <div class="also">
+      <span class="mono accent">· Y también</span>
+      <div class="also-names">Barba Roja <span class="ast">*</span> Once <span class="ast">*</span> Cíclico <span class="ast">*</span> GRATU</div>
+    </div>
+  </section>
+
+  <!-- 10 · CIERRE -->
+  <section class="slide dark center">
+    <div style="margin-bottom: 40px;">
+      <span class="logo"><span class="iso"></span>LA REAL<span class="dot">.</span></span>
+    </div>
+    <h1 style="max-width:13ch; margin-inline:auto;">Crezcamos <em>juntos.</em></h1>
+    <p class="lead" style="margin-inline:auto; text-align:center;">Cuéntanos en qué momento está tu marca y te decimos, con honestidad, por dónde arrancar.</p>
+    <div style="margin-top: 36px; width:auto;">
+      <a class="cta" href="https://wa.me/573043148428?text=Hola%20Juanfe%2C%20vi%20el%20portafolio%20de%20LA%20REAL%20y%20quiero%20hablar%20de%20mi%20marca" target="_blank" rel="noopener">Hablemos por WhatsApp →</a>
+    </div>
+    <div class="foot-note">
+      <span>juanfe@larealmarketing.com</span>
+      <span>Medellín · Remoto</span>
+      <span>@larealmarketing</span>
+      <span>© 2026</span>
+    </div>
+  </section>
+
+</div>
+
+<!-- Navigation UI -->
+<div class="hint" id="hint">← → para navegar</div>
+<div class="nav-ui" id="navUi">
+  <span class="counter" id="counter">01 / 10</span>
+  <button class="nav-btn" id="prevBtn" aria-label="Anterior">←</button>
+  <button class="nav-btn" id="nextBtn" aria-label="Siguiente">→</button>
+</div>
+
+<script>
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const counter = document.getElementById('counter');
+  const hint = document.getElementById('hint');
+  let current = 0;
+
+  function showSlide(i) {
+    current = Math.max(0, Math.min(slides.length - 1, i));
+    slides.forEach((s, idx) => s.classList.toggle('active', idx === current));
+    counter.textContent = String(current + 1).padStart(2, '0') + ' / ' + String(slides.length).padStart(2, '0');
+    const dark = slides[current].classList.contains('dark');
+    document.body.classList.toggle('ui-dark', dark);
+    document.body.classList.toggle('ui-light', !dark);
+    if (slides[current].scrollTop) slides[current].scrollTop = 0;
+  }
+
+  document.getElementById('nextBtn').addEventListener('click', () => showSlide(current + 1));
+  document.getElementById('prevBtn').addEventListener('click', () => showSlide(current - 1));
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') showSlide(current + 1);
+    if (e.key === 'ArrowLeft' || e.key === 'PageUp') showSlide(current - 1);
+  });
+
+  let touchX = null, touchY = null;
+  document.addEventListener('touchstart', e => { touchX = e.touches[0].clientX; touchY = e.touches[0].clientY; }, { passive: true });
+  document.addEventListener('touchend', e => {
+    if (touchX === null) return;
+    const dx = e.changedTouches[0].clientX - touchX;
+    const dy = e.changedTouches[0].clientY - touchY;
+    if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) showSlide(current + (dx < 0 ? 1 : -1));
+    touchX = touchY = null;
+  }, { passive: true });
+
+  // Brands marquee — texto, como el landing
+  const BRANDS = ['Parchita','Leonisa','Cacao Hunters','Dulcey','Kryolan','Panavayu','Barba Roja','Once','Pachha','Zorro y Jaguar','Estruendo','Cíclico','Ukelele','Adriza','Sandra Botero','Gratu'];
+  const track = document.getElementById('mq-track');
+  const items = BRANDS.map(b => `<span class="mq-item"><span>${b}</span><span class="ast">*</span></span>`).join('');
+  track.innerHTML = items + items;
+
+  setTimeout(() => { if (hint) hint.style.opacity = '0'; hint.style.transition = 'opacity 1s'; }, 6000);
+  function goToHash() {
+    const fromHash = parseInt(location.hash.slice(1), 10);
+    showSlide(Number.isFinite(fromHash) ? fromHash - 1 : 0);
+  }
+  window.addEventListener('hashchange', goToHash);
+  goToHash();
+</script>
+</body>
+</html>
